@@ -34,7 +34,7 @@ endef
 
 define Device/rk3568
   SOC := rk3568
-  KERNEL_LOADADDR := 0x03000000
+  KERNEL_LOADADDR := 0x03200000
   BOOT_FLOW := pine64-img
 endef
 
@@ -66,6 +66,22 @@ define Device/IfnameMigration
   DEVICE_COMPAT_VERSION := 1.1
   DEVICE_COMPAT_MESSAGE := Network interface names have been changed
 endef
+
+define Device/embedfire_lubancat-2
+  $(Device/rk3568)
+  DEVICE_VENDOR := EmbedFire
+  DEVICE_MODEL := LubanCat-2
+  DEVICE_PACKAGES := kmod-r8169 -urngd kmod-ata-ahci
+endef
+TARGET_DEVICES += embedfire_lubancat-2
+
+define Device/embedfire_lubancat-2n
+  $(Device/rk3568)
+  DEVICE_VENDOR := EmbedFire
+  DEVICE_MODEL := LubanCat-2N
+  DEVICE_PACKAGES := kmod-r8125 -urngd kmod-ata-ahci
+endef
+TARGET_DEVICES += embedfire_lubancat-2n
 
 define Device/9tripod_x3568-v4
   $(Device/rk3568)

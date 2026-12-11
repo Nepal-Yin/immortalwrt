@@ -404,6 +404,21 @@ define U-Boot/xiguapi-v3-rk3568
     nlnet_xiguapi-v3
 endef
 
+
+define U-Boot/lubancat-2-rk3568
+  $(U-Boot/rk3568/Default)
+  NAME:=LubanCat-2
+  BUILD_DEVICES:= \
+    embedfire_lubancat-2
+endef
+
+define U-Boot/lubancat-2n-rk3568
+  $(U-Boot/rk3568/Default)
+  NAME:=LubanCat-2N
+  BUILD_DEVICES:= \
+    embedfire_lubancat-2n
+endef
+
 # RK3576 boards
 
 define U-Boot/rk3576/Default
@@ -586,6 +601,8 @@ UBOOT_TARGETS := \
   rock-3a-rk3568 \
   rock-3b-rk3568 \
   sige3-rk3568 \
+  lubancat-2-rk3568 \
+  lubancat-2n-rk3568 \
   nanopi-m5-rk3576 \
   nanopi-r76s-rk3576 \
   photonicat2-rk3576 \
